@@ -197,8 +197,12 @@ class _StubClient:
         """Return how many submitted tasks have not settled."""
         return sum(1 for future in self.futures if future.status == "pending")
 
-    def scheduler_info(self) -> dict[str, Any]:
-        """Report the budget a caller-owned cluster would report."""
+    def scheduler_info(self, n_workers: int = 5) -> dict[str, Any]:
+        """Report the budget a caller-owned cluster would report.
+
+        Like Dask 2026.3, it describes only the first ``n_workers``
+        workers unless asked for all of them with ``-1``.
+        """
         workers = {
             f"tcp://worker-{index}": {
                 "nthreads": self._nthreads,
@@ -215,6 +219,8 @@ class _StubClient:
                 "memory_limit": 4_000,
                 "resources": {},
             }
+        if n_workers >= 0:
+            workers = dict(list(workers.items())[:n_workers])
         return {"workers": workers}
 
     def submit(
@@ -301,6 +307,18 @@ def test_dask_executor_reads_a_joining_worker_into_its_budget() -> None:
 
     assert executor.capacity.worker_count == 3
     assert executor.capacity.maximum_tasks_in_flight == 24
+
+
+def test_dask_executor_counts_every_worker_of_a_large_cluster() -> None:
+    """A cluster's whole budget counts, not the few workers Dask lists."""
+    client = _StubClient()
+    for _ in range(4):
+        client.add_worker(nthreads=4)
+
+    capacity = _stub_executor(client).capacity
+
+    assert capacity.worker_count == 6
+    assert capacity.maximum_tasks_in_flight == 48
 
 
 def test_dask_executor_keeps_a_declared_budget() -> None:
