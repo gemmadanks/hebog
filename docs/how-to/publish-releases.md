@@ -76,7 +76,7 @@ notes mark which changes break callers.
 <!-- x-release-please-start-version -->
 
 ```console
-pip install hebog==0.26.1
+pip install hebog==0.26.2
 hebog --version
 ```
 

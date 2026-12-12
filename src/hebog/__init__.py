@@ -23,7 +23,7 @@ from hebog.pipeline import (
 try:
     __version__ = version("hebog")
 except PackageNotFoundError:
-    __version__ = "0.26.1"
+    __version__ = "0.26.2"
 
 __all__ = [
     "InvalidSourceFinderInputError",

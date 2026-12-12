@@ -1,6 +1,6 @@
 [project]
 name = "hebog"
-version = "0.26.1"
+version = "0.26.2"
 description = "A scalable source finder for radio continuum images"
 authors = [
     {name = "Gemma Danks", email = "gemma.danks@skao.int"},
