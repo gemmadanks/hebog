@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.26.2](https://github.com/gemmadanks/hebog/compare/v0.26.1...v0.26.2) (2026-12-12)
+
+
+### 🐛 Bug Fixes
+
+* use every Dask worker on clusters of more than five ([#232](https://github.com/gemmadanks/hebog/issues/232)) ([9cc50c4](https://github.com/gemmadanks/hebog/commit/9cc50c4ed7629abe937f7f5b887bf08ff2273f7b))
+
 ## [0.26.1](https://github.com/gemmadanks/hebog/compare/v0.26.0...v0.26.1) (2026-11-27)
 
 
