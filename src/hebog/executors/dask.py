@@ -128,9 +128,11 @@ class DaskExecutor:
 
     def _workers(self) -> list[dict[str, Any]]:
         """Return what the caller's cluster reports of each current worker."""
+        # Dask 2026.3 lists only five workers by default, which capped
+        # every round at ten tasks however large the cluster.
         information = cast(
             dict[str, Any],
-            self._client.scheduler_info(),  # pyright: ignore[reportUnknownMemberType]
+            self._client.scheduler_info(n_workers=-1),  # pyright: ignore[reportUnknownMemberType]
         )
         return list(
             cast(dict[str, Any], information.get("workers", {})).values()

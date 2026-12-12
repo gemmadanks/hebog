@@ -63,6 +63,22 @@ def test_a_worker_that_joins_takes_the_next_round() -> None:
         assert executor.map_batches(_square, [3, 4]) == [9, 16]
 
 
+@pytest.mark.integration
+def test_every_worker_of_a_large_cluster_counts() -> None:
+    """A cluster larger than Dask's default worker listing admits it all."""
+    cluster = LocalCluster(
+        n_workers=6,
+        threads_per_worker=1,
+        processes=False,
+        dashboard_address=":0",
+    )
+    with cluster, Client(cluster) as client:
+        capacity = DaskExecutor(client).capacity
+
+    assert capacity.worker_count == 6
+    assert capacity.maximum_tasks_in_flight == 12
+
+
 def _analysis(values: list[int]) -> list[int]:
     """Run one analysis's round from a task, on that task's own cluster."""
     from distributed import (  # noqa: PLC0415
